@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Vote</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>Cast Your Vote</h1>
+
+      <table>
+        <tr>
+          <th>Nominee</th>
+          <th>Voting Code</th>
+        </tr>
+        <tr>
+          <td>Moulica</td>
+          <td><strong>0</strong></td>
+        </tr>
+        <tr>
+          <td>Ruby</td>
+          <td><strong>1</strong></td>
+        </tr>
+        <tr>
+          <td>ThanuShree</td>
+          <td><strong>2</strong></td>
+        </tr>
+      </table>
+
+      <br />
+      <p>Please enter the unique code of your chosen nominee:</p>
+      <input type="number" id="code" placeholder="e.g. 0, 1, or 2" />
+
+      <button onclick="vote()">Submit Secure Vote</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.7.5/dist/web3.min.js"></script>
+    <script src="app.js"></script>
+
+    <script>
+      let usn = localStorage.getItem("usn");
+
+      if (!usn) {
+        alert("Please login first");
+        window.location = "login.html";
+      }
+    </script>
+  </body>
+</html>

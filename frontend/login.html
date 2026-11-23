@@ -1,0 +1,63 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Student Voting Login</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>Blockchain Voting</h1>
+
+      <div class="toggle">
+        <button onclick="showStudent()">Student</button>
+        <button onclick="showAdmin()">Admin</button>
+      </div>
+
+      <!-- STUDENT LOGIN -->
+      <div id="studentBox">
+        <h3>Student Login</h3>
+
+        <input type="text" id="usn" placeholder="Enter USN" /><br />
+        <input
+          type="password"
+          id="password"
+          placeholder="Last 4 digits of phone"
+        /><br />
+
+        <button onclick="studentLogin()">Login</button>
+
+        <p id="error"></p>
+      </div>
+
+      <!-- ADMIN LOGIN -->
+      <div id="adminBox" style="display: none">
+        <h3>Admin Panel</h3>
+
+        <input type="text" id="adminusn" placeholder="Admin USN" /><br />
+        <input
+          type="password"
+          id="adminpass"
+          placeholder="Admin Password"
+        /><br />
+
+        <button onclick="adminLogin()">Admin Login</button>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.7.5/dist/web3.min.js"></script>
+    <script src="app.js"></script>
+
+    <script>
+      function showStudent() {
+        document.getElementById("studentBox").style.display = "block";
+        document.getElementById("adminBox").style.display = "none";
+      }
+
+      function showAdmin() {
+        document.getElementById("studentBox").style.display = "none";
+        document.getElementById("adminBox").style.display = "block";
+      }
+    </script>
+  </body>
+</html>

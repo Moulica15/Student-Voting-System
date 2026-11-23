@@ -1,0 +1,110 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Vote Submitted</title>
+
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial;
+        background: linear-gradient(-45deg, #1e3c72, #2a5298, #4facfe, #00f2fe);
+        background-size: 400% 400%;
+        animation: bg 10s infinite;
+        color: white;
+        text-align: center;
+      }
+
+      @keyframes bg {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      .container {
+        animation: fade 2s ease-in;
+      }
+
+      @keyframes fade {
+        from {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .checkmark {
+        font-size: 80px;
+        animation: pop 1s ease;
+      }
+
+      @keyframes pop {
+        0% {
+          transform: scale(0);
+        }
+        80% {
+          transform: scale(1.2);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      h1 {
+        font-size: 40px;
+        margin-top: 20px;
+      }
+
+      p {
+        font-size: 20px;
+      }
+
+      button {
+        margin-top: 30px;
+        padding: 12px 30px;
+        border: none;
+        background: white;
+        color: #2a5298;
+        font-size: 18px;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        transform: scale(1.1);
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="checkmark">✅</div>
+
+      <h1>Thank You for Voting!</h1>
+
+      <p>Your vote has been securely recorded on the blockchain.</p>
+
+      <button onclick="logout()">Finish</button>
+    </div>
+
+    <script>
+      function logout() {
+        localStorage.clear();
+        window.location = "login.html";
+      }
+    </script>
+  </body>
+</html>

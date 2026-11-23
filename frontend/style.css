@@ -1,0 +1,154 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: linear-gradient(-45deg, #1e3c72, #2a5298, #4facfe, #00f2fe);
+  background-size: 400% 400%;
+  animation: bg 10s infinite;
+}
+
+@keyframes bg {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.container {
+  width: 420px;
+  padding: 40px;
+  text-align: center;
+
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.3);
+  color: white;
+
+  animation: fade 1.5s ease;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h1 {
+  margin-bottom: 20px;
+  font-size: 28px;
+}
+
+.toggle {
+  margin-bottom: 20px;
+}
+
+.toggle button {
+  padding: 10px 20px;
+  margin: 5px;
+
+  border: none;
+  border-radius: 20px;
+
+  background: white;
+  color: #2a5298;
+
+  font-weight: bold;
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.toggle button:hover {
+  transform: scale(1.1);
+  background: #2a5298;
+  color: white;
+}
+
+input {
+  width: 85%;
+  padding: 12px;
+  margin: 10px 0;
+
+  border: none;
+  border-radius: 25px;
+
+  outline: none;
+
+  transition: 0.3s;
+}
+
+input:focus {
+  transform: scale(1.05);
+  box-shadow: 0 0 10px #00f2fe;
+}
+
+button {
+  padding: 12px 25px;
+  margin-top: 15px;
+
+  border: none;
+  border-radius: 25px;
+
+  background: #00f2fe;
+  color: black;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.1);
+  background: white;
+}
+
+table {
+  margin: auto;
+  margin-top: 20px;
+  border-collapse: collapse;
+
+  background: white;
+  color: black;
+
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+td,
+th {
+  padding: 12px 20px;
+  border-bottom: 1px solid #ddd;
+}
+
+th {
+  background: #2a5298;
+  color: white;
+}
+
+#error {
+  color: yellow;
+  margin-top: 10px;
+}

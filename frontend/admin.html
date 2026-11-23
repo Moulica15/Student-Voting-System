@@ -1,0 +1,72 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Admin Results</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body onload="initAdmin()">
+    <div class="container">
+      <h1>Voting Results</h1>
+
+      <table>
+        <tr>
+          <th>Nominee</th>
+          <th>Votes</th>
+        </tr>
+        <tr>
+          <td>Moulica</td>
+          <td id="v1">0</td>
+        </tr>
+        <tr>
+          <td>Ruby</td>
+          <td id="v2">0</td>
+        </tr>
+        <tr>
+          <td>ThanuShree</td>
+          <td id="v3">0</td>
+        </tr>
+      </table>
+
+      <button onclick="loadResults()">Refresh Results</button>
+      <button onclick="showWinner()">Show Winner</button>
+
+      <div id="winner"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.7.5/dist/web3.min.js"></script>
+    <script src="app.js"></script>
+
+    <script>
+      // This is the key fix: It waits for app.js to finish connecting
+      // before it tries to fill the table.
+      async function initAdmin() {
+        console.log("Admin Page Loading...");
+        // Give the contract object 500ms to initialize in the background
+        setTimeout(async () => {
+          await loadResults();
+        }, 500);
+      }
+
+      function showWinner() {
+        let v1 = Number(document.getElementById("v1").innerText);
+        let v2 = Number(document.getElementById("v2").innerText);
+        let v3 = Number(document.getElementById("v3").innerText);
+
+        let maxVotes = Math.max(v1, v2, v3);
+
+        if (maxVotes === 0) {
+          alert("The polls are still empty!");
+        } else {
+          let winner =
+            maxVotes === v1
+              ? "Moulica"
+              : maxVotes === v2
+                ? "Ruby"
+                : "ThanuShree";
+          alert("🏆 WINNER DECLARED: " + winner + " (" + maxVotes + " votes)");
+        }
+      }
+    </script>
+  </body>
+</html>
